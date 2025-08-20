@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prompt Engineering — Tingkat Lanjutan</title>
+  <meta name="description" content="Materi Prompt Engineering Lanjutan: konsep, teknik, studi kasus, dan latihan — disajikan sebagai website satu file menggunakan TailwindCSS." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config (optional theming)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Ubuntu", "Cantarell", "Noto Sans", "Helvetica Neue", "Arial", "sans-serif"],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1', // primary
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81'
+            }
+          }
+        }
+      },
+      darkMode: 'class'
+    }
+  </script>
+  <style>
+  @media print { .no-print { display: none !important; } html { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+</style>
+</head>
+<body class="font-sans antialiased bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100">
+  <!-- Top progress bar -->
+  
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-8 w-8 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300 ring-1 ring-brand-500/20 items-center justify-center">⚡</span>
+        <span class="font-semibold tracking-tight">Prompt Engineering — Lanjutan</span>
+      </div>
+      <nav class="ml-auto hidden md:flex gap-4 text-sm">
+        <a href="#pendahuluan" class="hover:text-brand-600 dark:hover:text-brand-300">Pendahuluan</a>
+        <a href="#konsep" class="hover:text-brand-600 dark:hover:text-brand-300">Konsep</a>
+        <a href="#strategi" class="hover:text-brand-600 dark:hover:text-brand-300">Strategi</a>
+        <a href="#studi-kasus" class="hover:text-brand-600 dark:hover:text-brand-300">Studi Kasus</a>
+        <a href="#latihan" class="hover:text-brand-600 dark:hover:text-brand-300">Latihan</a>
+        <a href="#kesimpulan" class="hover:text-brand-600 dark:hover:text-brand-300">Kesimpulan</a>
+      </nav>
+      <div class="ml-2 flex items-center gap-2">
+        <button onclick="window.print()" class="no-print inline-flex items-center gap-2 rounded-xl bg-brand-500 px-3 py-1.5 text-sm text-white hover:bg-brand-600">Cetak / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="max-w-6xl mx-auto px-4 pt-10 pb-8">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-3xl md:text-4xl font-bold leading-tight">Materi <span class="text-brand-600 dark:text-brand-400">Prompt Engineering</span> — Tingkat Lanjutan</h1>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">Belajar merancang strategi, pola, dan teknik optimasi agar model AI menghasilkan keluaran yang relevan, konsisten, dan sesuai konteks.</p>          <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">Terakhir diperbarui: 20 Agustus 2025</p>
+        </div>
+        <div class="md:pl-8">
+          <div class="rounded-lg border border-gray-200 p-4 bg-white">
+            <h3 class="font-semibold mb-2">Tujuan Pembelajaran</h3>
+            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-700 dark:text-gray-300">
+              <li>Memahami konsep lanjutan (Chaining, Role, Few-shot, CoT, ReAct).</li>
+              <li>Mampu mengoptimasi prompt dengan batasan, format, dan iterasi.</li>
+              <li>Menerapkan studi kasus praktis dan merancang latihan mandiri.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOC -->
+  <section class="max-w-6xl mx-auto px-4 pb-4">
+    <div class="rounded-lg border border-gray-200 dark:border-gray-800 p-4 bg-white">
+      <h2 class="font-semibold mb-2">Daftar Isi</h2>
+      <ol class="grid md:grid-cols-3 gap-x-6 gap-y-1 list-decimal pl-5 text-sm">
+        <li><a href="#pendahuluan" class="link">Pendahuluan</a></li>
+        <li><a href="#konsep" class="link">Konsep Utama</a></li>
+        <li><a href="#strategi" class="link">Strategi Optimasi Prompt</a></li>
+        <li><a href="#studi-kasus" class="link">Studi Kasus</a></li>
+        <li><a href="#latihan" class="link">Latihan Mandiri</a></li>
+        <li><a href="#kesimpulan" class="link">Kesimpulan</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <main class="max-w-6xl mx-auto px-4 space-y-12 print-mt">
+
+    <!-- 1. Pendahuluan -->
+    <section id="pendahuluan" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-3">1. Pendahuluan</h2>
+      <p class="text-gray-700 dark:text-gray-300">Prompt Engineering lanjutan berfokus pada <strong>strategi, pola, dan teknik optimasi prompt</strong> agar model AI dapat menghasilkan output yang lebih <em>relevan, konsisten, dan sesuai konteks</em>. Pada tingkat ini, kita tidak sekadar menulis instruksi, tetapi <strong>merancang prompt seperti sebuah sistem</strong> yang memiliki tujuan, batasan, dan alur.</p>
+    </section>
+
+    <!-- 2. Konsep Utama -->
+    <section id="konsep" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-4">2. Konsep Utama dalam Prompt Engineering Lanjutan</h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- a. Prompt Chaining -->
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-white">
+          <h3 class="text-xl font-semibold">a) Prompt Chaining</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Membagi masalah besar menjadi serangkaian prompt kecil. Output dari langkah sebelumnya menjadi input untuk langkah berikutnya. Cocok untuk riset, penulisan laporan, atau pemecahan masalah bertahap.</p>
+          <div class="mt-3 text-sm">
+            <div class="flex items-center justify-between mb-1"><span class="font-medium">Contoh alur</span></div>
+            <ol class="list-decimal pl-5 space-y-1 text-gray-700 dark:text-gray-300">
+              <li>Ringkas artikel menjadi 5 poin utama.</li>
+              <li>Kembangkan tiap poin menjadi satu paragraf.</li>
+              <li>Ubah hasil menjadi outline slide presentasi.</li>
+            </ol>
+          </div>
+        </article>
+
+        <!-- b. Role Prompting -->
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-white">
+          <h3 class="text-xl font-semibold">b) Role Prompting</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Memberi <strong>peran tertentu</strong> pada AI untuk mengarahkan gaya dan kedalaman jawaban. Misal: dosen informatika, mentor karier, atau web developer senior.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>"Kamu adalah <web developer senior>. Jelaskan cara kerja API ke pemula 
+Dengan analogi sehari-hari. Gunakan poin, maksimal 150 kata."</code></pre>        </article>
+
+        <!-- c. Few-shot & Zero-shot -->
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-white">
+          <h3 class="text-xl font-semibold">c) Few-shot vs Zero-shot Prompting</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300"><strong>Zero-shot</strong>: instruksi tanpa contoh. <strong>Few-shot</strong>: sertakan beberapa contoh agar model meniru pola.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>Input: 2 + 3
+Output: 5
+
+Input: 4 + 7
+Output: 11
+
+Input: 6 + 9
+Output: </code></pre>        </article>
+
+        <!-- d. Chain of Thought -->
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-white">
+          <h3 class="text-xl font-semibold">d) Chain of Thought (CoT)</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Meminta model <strong>menyajikan langkah berpikir</strong> sebelum jawaban akhir; berguna untuk analisis, matematika, dan debugging.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>"Pecahkan soal ini langkah demi langkah sebelum memberi jawaban akhir:
+12 × (4 + 6) ÷ 3"</code></pre>        </article>
+
+        <!-- e. ReAct -->
+        <article class="md:col-span-2 rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-white">
+          <h3 class="text-xl font-semibold">e) ReAct Prompting (Reason + Act)</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Menggabungkan <strong>penalaran</strong> (Reason) dan <strong>aksi</strong> (Act) secara eksplisit. Cocok untuk skenario yang butuh pengambilan keputusan atau langkah terstruktur.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>Tujuan: Rekomendasikan 1 platform belajar koding untuk pemula.
+Format keluaran (JSON): {"langkah": [], "opsi": [], "rekomendasi": {}}
+Aturan: jelaskan alasan tiap langkah secara singkat.
+
+[Reason] Identifikasi kriteria (biaya, materi, praktik) -> buat 3 opsi.
+[Act] Nilai tiap opsi (skor 1-5) -> pilih terbaik -> ringkas alasan.</code></pre>        </article>
+      </div>
+    </section>
+
+    <!-- 3. Strategi Optimasi -->
+    <section id="strategi" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-4">3. Strategi Optimasi Prompt</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+          <h3 class="font-semibold">Instruksi eksplisit</h3>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Nyatakan format dan gaya dengan jelas (tabel, JSON, poin, panjang kata).</p>
+        </div>
+        <div class="rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+          <h3 class="font-semibold">Konteks & batasan</h3>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Tentukan audiens, nada, batas panjang, dan asumsi domain.</p>
+        </div>
+        <div class="rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+          <h3 class="font-semibold">Iterative refinement</h3>
+          <p class="mt-2 text-sm text-gray-700 dark:text-gray-300">Uji, evaluasi, revisi prompt secara bertahap berdasarkan hasil.</p>
+        </div>
+      </div>
+      <div class="mt-4 rounded-lg border border-gray-200 dark:border-gray-800 p-5 bg-brand-50/60 dark:bg-brand-900/20">
+        <h4 class="font-semibold">Contoh Prompt Terstruktur</h4>
+        <pre class="mt-2 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>Peran: Anda adalah editor konten teknis.
+Tugas: Ringkas artikel tentang keamanan jaringan untuk siswa SMA.
+Keluaran: 5 poin bullet, maksimal 120 kata, bahasa Indonesia.
+Kriteria: akurat, tidak teknis berlebihan, gunakan analogi sehari-hari.</code></pre>      </div>
+    </section>
+
+    <!-- 4. Studi Kasus -->
+    <section id="studi-kasus" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-4">4. Studi Kasus (Lanjutan)</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+          <h3 class="text-lg font-semibold">Kasus 1: Membuat Quiz Informatika</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Versi dasar vs versi teroptimasi dengan format terstruktur & cakupan materi.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>Buat 5 soal pilihan ganda tentang algoritma sorting untuk siswa SMA.
+Gunakan format JSON: { pertanyaan, opsi, jawaban }.
+Cakup: Bubble, Insertion, Quick Sort. Tingkatkan variasi kognitif.</code></pre>        </article>
+
+        <article class="rounded-lg border border-gray-200 dark:border-gray-800 p-5">
+          <h3 class="text-lg font-semibold">Kasus 2: Menulis Artikel</h3>
+          <p class="mt-2 text-gray-700 dark:text-gray-300">Membatasi panjang, gaya, contoh konkret, dan penutup prediktif.</p>
+          <pre class="mt-3 rounded-xl bg-gray-900 text-gray-100 p-4 overflow-auto"><code>Tuliskan artikel ±500 kata tentang perkembangan AI di pendidikan.
+Gaya populer; sertakan 3 contoh aplikasi nyata di sekolah.
+Tutup dengan prediksi 5 tahun ke depan dalam 3 poin.</code></pre>        </article>
+      </div>
+    </section>
+
+    <!-- 5. Latihan Mandiri -->
+    <section id="latihan" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-3">5. Latihan Mandiri</h2>
+      <ol class="list-decimal pl-5 space-y-2 text-gray-700 dark:text-gray-300">
+        <li>Buat prompt <strong>role prompting</strong> untuk menjelaskan konsep <em>blockchain</em> ke siswa SMA.</li>
+        <li>Gunakan <strong>few-shot prompting</strong> untuk membuat AI menulis pantun (beri 2-3 contoh).</li>
+        <li>Terapkan <strong>prompt chaining</strong> untuk membuat laporan penelitian mini (ringkas → susun kerangka → tulis draf).</li>
+      </ol>
+    </section>
+
+    <!-- 6. Kesimpulan -->
+    <section id="kesimpulan" class="scroll-mt-24">
+      <h2 class="text-2xl font-bold mb-3">6. Kesimpulan</h2>
+      <p class="text-gray-700 dark:text-gray-300">Prompt Engineering lanjutan menuntut <strong>perancangan</strong>, bukan sekadar instruksi. Teknik penting: <strong>Prompt Chaining, Role Prompting, Few-shot, Chain of Thought,</strong> dan <strong>ReAct.</strong> Terus berlatih dengan iterasi kecil agar hasil AI makin presisi dan bermanfaat.</p>
+    </section>
+    <footer class="py-10 text-center text-sm text-gray-500 dark:text-gray-400">
+      <p>© 2025 — Materi Prompt Engineering Lanjutan. Dibuat dengan Tailwind CSS.</p>
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script></script>
+</body>
+</html>
